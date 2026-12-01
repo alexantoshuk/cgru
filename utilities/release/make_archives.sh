@@ -46,6 +46,10 @@ for archive_dir in `ls`; do
 	# Archivate:
 	case ${archive_name} in
 	windows)
+		# Windows release zip MUST be built with 7za (or utilities/release/patch_zip.py
+		# for single-file updates). Do NOT patch with .NET ZipArchive Update /
+		# Expand-Archive / Windows tar -a: empty __init__.py can become bytes
+		# 03 00 and Keeper fails to start.
 		archive_file="${archive_dir}.${archive_name}.zip"
 		archive_cmd="7za a -r -y -tzip \"${archive_file}\" \"${archive_dir}\""
 		;;
